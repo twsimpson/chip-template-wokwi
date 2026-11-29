@@ -7,7 +7,8 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive && apt-get -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Wokwi CLI tool
-RUN wget -O /usr/bin/wokwi-cli https://github.com/wokwi/wokwi-cli/releases/download/v0.29.1/wokwi-cli-linuxstatic-x64
+RUN wget -O /usr/bin/wokwi-cli https://github.com/wokwi/wokwi-cli/releases/download/v0.29.1/wokwi-cli-linuxstatic-x64 && \
+    chmod 0755 /usr/bin/wokwi-cli
 
 # Remove default "ubuntu" user
 RUN id "ubuntu" 2>/dev/null && userdel -f -r ubuntu

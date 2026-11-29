@@ -3,11 +3,12 @@
   "author": "twsimpson",
   "editor": "wokwi",
   "parts": [
-    { "type": "wokwi-arduino-uno", "id": "uno", "top": -57, "left": -0.6, "attrs": {} },
-    { "type": "chip-template", "id": "chip1", "top": -94.98, "left": 292.8, "attrs": {} }
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-template", "id": "chip1", "top": 45, "left": 100, "attrs": {} }
   ],
   "connections": [
-    [ "uno:VIN", "chip1:VCC", "red", [ "v28.7", "h234.5", "v-240" ] ],
-    [ "chip1:GND", "uno:GND.3", "black", [ "h30.61", "v259.2", "h-259.2" ] ]
-  ]
+    [ "pico:3V3", "chip1:VCC", "red", [ "h0" ] ],
+    [ "pico:GND.7", "chip1:GND", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
 }
