@@ -2,7 +2,7 @@
 
 Template for a basic custom chip for [Wokwi](https://wokwi.com/).
 
-The actual source code for the chip lives in [src/main.c](src/main.c), and the pins are described in [chip.json](chip.json).
+The actual source code for the chip lives in [src/main.cpp](src/main.cpp), and the pins are described in [chip.json](chip.json).
 
 ## Building
 
@@ -12,7 +12,12 @@ The easiest way to build the project is to open it inside a Visual Studio Code d
 
 You can test this project using the [Wokwi extension for VS Code](https://marketplace.visualstudio.com/items?itemName=wokwi.wokwi-vscode). Open the project with Visual Studio Code, press "F1" and select "Wokwi: Start Simulator".
 
-If you want to make changes to the test project firmware, edit [test/blink/blink.ino](test/blink/blink.ino), and then run `make test` to rebuild the .hex file. You'll need the [arduino-cli](https://arduino.github.io/arduino-cli/latest/installation/), which is already installed in the dev container.
+Open another temimal window with a shell prompt to copy the test code to the device.
+```bash
+mpremote wokwi fs cp test/main.py :main.py
+```
+
+Then switch back to the Wokwi Terminal and press `Ctrl-D` to start running the test code.
 
 ## License
 

@@ -21,18 +21,13 @@ dist:
 	mkdir -p dist/src
 
 dist/%.o: %.c
-	$(CC) --target=wasm32-unknown-wasip1 -Werror -O2 $< -o -c $@
+	$(CC) --target=wasm32-unknown-wasip1 -Werror -O2 -std=gnu23 -c $< -o $@
 
 dist/%.o: %.cpp
-	$(CXX) --target=wasm32-unknown-wasip1 -Werror -O2 -c $< -o $@
+	$(CXX) --target=wasm32-unknown-wasip1 -Werror -O2 -std=gnu++23 -c $< -o $@
 
 $(TARGET): dist $(OBJECTS)
-	@echo $(OBJECTS)
 	$(CXX) --target=wasm32-unknown-wasip1 -nostartfiles -Wl,--import-memory -Wl,--export-table -Wl,--no-entry -Werror -o $(TARGET) $(OBJECTS)
 
 dist/chip.json: dist chip.json
 	cp chip.json dist
-
-.PHONY: test
-test:
-	cd test && arduino-cli compile -e -b arduino:avr:uno blink
