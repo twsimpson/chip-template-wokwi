@@ -6,9 +6,6 @@
     { "type": "wokwi-pi-pico", "id": "pico", "top": 0, "left": 0, "attrs": {} },
     { "type": "chip-template", "id": "chip1", "top": 45, "left": 100, "attrs": {} }
   ],
-  "connections": [
-    [ "pico:3V3", "chip1:VCC", "red", [ "h0" ] ],
-    [ "pico:GND.7", "chip1:GND", "black", [ "h0" ] ]
-  ],
+  "connections": [],
   "dependencies": {}
 }

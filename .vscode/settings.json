@@ -6,11 +6,8 @@
   },
   "python.terminal.activateEnvironment": false,
   "micropico.openOnStart": true,
-  "python.analysis.typeshedPaths": [
-    "~/.micropico-stubs/included"
-  ],
-  "python.analysis.extraPaths": [
-    "~/.micropico-stubs/included"
-  ],
-  "remote.autoForwardPortsFallback": 0
+  "remote.autoForwardPortsFallback": 0,
+  "python-envs.defaultEnvManager": "ms-python.python:venv",
+  "python-envs.defaultPackageManager": "ms-python.python:pip",
+  "python.defaultInterpreterPath": "/workspaces/.venv/bin/python"
 }
