@@ -1,8 +1,9 @@
 [wokwi]
 version = 1
-elf = 'test/blink/build/arduino.avr.uno/blink.ino.elf'
-firmware = 'test/blink/build/arduino.avr.uno/blink.ino.hex'
+elf = 'test/RPI_PICO-20260824-v1.29.0.uf2'
+firmware = 'test/RPI_PICO-20260824-v1.29.0.uf2'
+rfc2217ServerPort = 4000
 
 [[chip]]
-name = 'inverter'
+name = 'template'
 binary = 'dist/chip.wasm'
