@@ -4,7 +4,7 @@ FROM twsimpson/wasi-sdk-sysroot:latest
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive && apt-get -y \
       install --no-install-recommends git make ninja-build cmake wget sudo \
       build-essential autoconf autogen automake libtool python3 python3-pip \
-      pipx 
+      pipx \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Wokwi CLI tool
