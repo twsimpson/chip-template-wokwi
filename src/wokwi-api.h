@@ -26,11 +26,11 @@ enum edge {
   BOTH = 3,
 };
 
-int __attribute__((export_name("__wokwi_api_version_1"))) __attribute__((weak)) __wokwi_api_version_1(void) { return 1; }
-
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+int __attribute__((export_name("__wokwi_api_version_1"))) __attribute__((weak)) __wokwi_api_version_1(void) { return 1; }
 
 typedef int32_t pin_t;
 #define NO_PIN ((pin_t)-1)

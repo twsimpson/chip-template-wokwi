@@ -29,7 +29,7 @@ dist/%.o: %.c
 dist/%.o: %.cpp
 	$(CXX) --target=wasm32-unknown-wasip1 -Werror -O2 -std=gnu++23 -c $< -o $@
 
-$(OBJECTS): src/wokwi-api.h
+$(OBJECTS): src/wokwi-api.h | dist/src
 
 $(TARGET): dist/src $(OBJECTS)
 	$(CXX) --target=wasm32-unknown-wasip1 -nostartfiles -Wl,--import-memory -Wl,--export-table -Wl,--no-entry -Werror -o $(TARGET) $(OBJECTS)
