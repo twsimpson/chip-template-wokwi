@@ -18,17 +18,20 @@ clean:
 	rm -rf dist
 
 dist:
+	mkdir -p dist
+
+dist/src: dist
 	mkdir -p dist/src
 
-dist/%.o: dist %.c
+dist/%.o: %.c
 	$(CC) --target=wasm32-unknown-wasip1 -Werror -O2 -std=gnu23 -c $< -o $@
 
-dist/%.o: dist %.cpp
+dist/%.o: %.cpp
 	$(CXX) --target=wasm32-unknown-wasip1 -Werror -O2 -std=gnu++23 -c $< -o $@
 
 $(OBJECTS): src/wokwi-api.h
 
-$(TARGET): dist $(OBJECTS)
+$(TARGET): dist/src $(OBJECTS)
 	$(CXX) --target=wasm32-unknown-wasip1 -nostartfiles -Wl,--import-memory -Wl,--export-table -Wl,--no-entry -Werror -o $(TARGET) $(OBJECTS)
 
 dist/chip.json: dist chip.json
